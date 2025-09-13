@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  zen-proxy:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: zen-proxy-dev
+    ports:
+      - "3000:3000"
+    environment:
+      - RUST_LOG=debug
+      - PORT=3000
+      - HOST=0.0.0.0
+      - LOG_LEVEL=debug
+    volumes:
+      # Mount source code for development (if using volume mounts)
+      - ./src:/app/src:ro
+    restart: unless-stopped
+    networks:
+      - zen-proxy-dev-network
+
+networks:
+  zen-proxy-dev-network:
+    driver: bridge

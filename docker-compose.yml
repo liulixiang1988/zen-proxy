@@ -1,0 +1,55 @@
+version: '3.8'
+
+services:
+  zen-proxy:
+    # 使用Docker Hub镜像 (取消注释下面一行，注释掉build部分)
+    # image: your-username/zen-proxy:latest
+    # 或者使用本地构建
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: zen-proxy
+    ports:
+      - "3000:3000"
+    environment:
+      - RUST_LOG=info
+      - PORT=3000
+      - HOST=0.0.0.0
+      - LOG_LEVEL=info
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - zen-proxy-network
+
+  # Optional: Add a reverse proxy (nginx) for production
+  nginx:
+    image: nginx:alpine
+    container_name: zen-proxy-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      # Uncomment for SSL certificates
+      # - ./ssl:/etc/nginx/ssl:ro
+    depends_on:
+      - zen-proxy
+    restart: unless-stopped
+    networks:
+      - zen-proxy-network
+    profiles:
+      - production
+
+networks:
+  zen-proxy-network:
+    driver: bridge
+
+volumes:
+  # Add any persistent volumes here if needed
+  zen-proxy-logs:
+

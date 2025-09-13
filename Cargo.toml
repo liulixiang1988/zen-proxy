@@ -1,0 +1,40 @@
+[package]
+name = "zen-proxy"
+version = "0.1.0"
+edition = "2021"
+authors = ["Your Name <your.email@example.com>"]
+description = "A simple HTTP server built with Rust and Axum"
+
+[dependencies]
+# Web framework
+axum = "0.8"
+tokio = { version = "1.0", features = ["full"] }
+tower = "0.5"
+tower-http = { version = "0.6", features = ["cors", "trace"] }
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Configuration
+config = "0.15"
+anyhow = "1.0"
+
+# HTTP client (optional, for external API calls)
+reqwest = { version = "0.12", features = ["json"] }
+
+# URL encoding
+urlencoding = "2.1"
+
+# Environment variables
+dotenvy = "0.15"
+
+# Date/time handling
+chrono = { version = "0.4", features = ["serde"] }
+
+[dev-dependencies]
+tokio-test = "0.4"
